@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: distributed-rate-limitter
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  port: 8080
+
+rate-limiter:
+  enabled: true
+  backend: redis
+  algorithm: fixed-window
+  limit: 5
+  window: 1m
+  burst-capacity: 5
+  client-id-header: ""
+  user-plan-header: X-User-Plan
+  default-user-plan: free
+  plans:
+    free:
+      limit: 5
+      window: 1m
+      burst-capacity: 5
+    premium:
+      limit: 50
+      window: 1m
+      burst-capacity: 50
+  allow-on-redis-failure: false
+  included-paths:
+    - /api/limited
